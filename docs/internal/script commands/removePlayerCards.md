@@ -8,7 +8,7 @@ It can only be used for script 1, 4 and 5 of NPCs.
 Its parameters are:
 
 1. The number of cards to remove
-2. [The card type](../CardId)
+2. [The card type](../CardId.md)
 3. The card id
 
 Its short-form is `9`.

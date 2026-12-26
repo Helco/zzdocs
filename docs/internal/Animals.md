@@ -1,6 +1,6 @@
 # Animals
 
-There exists a range of animals in the world of Zanzarah, none of which is essential to gameplay. The only animal type you can call _essential_ would be the [[Pixie]], but it is not seen internally as an animal, so this wiki won't either. Also animals internally usually have three components:
+There exists a range of animals in the world of Zanzarah, none of which is essential to gameplay. The only animal type you can call _essential_ would be the Pixie, but it is not seen internally as an animal, so this wiki won't either. Also animals internally usually have three components:
 
 - The AnimalBase which is a reference used by the AnimalManager
 - The AnimalController which holds and controls the actor, its animations, the location of the animal

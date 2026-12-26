@@ -37,3 +37,12 @@ The scene ID of the arena can be chosen directly, if however it is `-1` it is ch
 |             | 225 | 1025 |
 |             | 227 | 1027 |
 |             | 228 | 1028 |
+
+
+## Retreat
+
+The second argument selects opponents. The arena scene determines whether an escape light exists. Check for [Escape triggers](../../resources/SCN/SCN_Trigger.md) (type 45) in the selected arena. For arena `-1` check every candidate in the applicable pool. A trigger in the file does not guarantee a reachable exit.
+
+On Steam build 743506, a dialogue duel started from an NPC placement of type 3 can reach the retreat camera with world trigger index `-1`. This can cause an invalid read in the camera getter (`0x40717C`) or its caller (`0x469759`). For such a duel, select an arena without an Escape trigger. Changing the opponent count alone does not resolve the missing world trigger.
+
+Retreat is separate from the [NPC victory and defeat events](../../resources/FBS/fb0x05.md). Check the placement and the world trigger context before attributing a failure to the camera.

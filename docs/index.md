@@ -1,18 +1,21 @@
-This is the home of the ZanZarah Knowledge Base, a project to gather as much (focus on technical) information as possible about the rather old PC-Game ZanZarah: The Hidden Portal made by Funatics Entertainment and originally released 2002 by THQ.
+# ZanZarah knowledge base
 
-The non-plus ultra goal of this project would be the recreation of the ZanZarah executable.
+This reference documents the file formats and engine behavior of *ZanZarah: The Hidden Portal* (Funatics, 2002). Its long-term goal is to support an independent implementation of the engine.
 
-## Structure
+## Start with a question
 
-This wiki is first of all structured in four sections:
+| Question | Start here | Follow the data |
+| --- | --- | --- |
+| Where does an NPC get its dialogue? | [NPC fields](resources/FBS/fb0x05.md) | [Scripts](internal/Scripts.md) and [dialogue records](resources/FBS/fb0x06.md) |
+| What happens when a duel ends? | [Fight](internal/script%20commands/fight.md) | [Scene triggers](resources/SCN/SCN_Trigger.md) |
+| How do I identify a fairy, spell or item? | [CardId](internal/CardId.md) | [Database](resources/FBS/index.md) and [save files](resources/DAT.md) |
+| How does the game draw a scene? | [Scene sections](resources/SCN/index.md) | [Camera and fog](resources/SCN/SCN_Misc.md), [render order](internal/RenderOrder.md) and [render states](internal/RenderStates.md) |
+| Where are meshes and animations stored? | [Resource formats](resources/index.md) | [RenderWare streams](resources/RWBS/index.md) and [skeletal animation](resources/SKA.md) |
 
-- _Resources_ contain information about the fileformats and content
-- _Internal_ contain information about how the game behaves
-- _Gameplay_ contain information about what the player sees and interacts with
-- _Tools_ contain information about the tools created for this project
+## Reading the evidence
+
+Build-specific observations identify the tested version. An executable address is meaningful only for the corresponding image. Keep unknown fields intact when editing a file. The [historical status table](Status.md) records progress on the original tools.
 
 ## Credits
-Before I started this project there were some people before me gathering useful information, some of which are stored here as well:
 
- - [The GTA Modding Wiki](http://www.gtamodding.com)
- - [Dmitry "kabbi" Kabak](https://github.com/kabbi/zanzarah-tools)
+Earlier research includes [The GTA Modding Wiki](http://www.gtamodding.com) and [Dmitry "kabbi" Kabak's tools](https://github.com/kabbi/zanzarah-tools).

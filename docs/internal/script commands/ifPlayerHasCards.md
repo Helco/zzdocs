@@ -1,6 +1,6 @@
 # ifPlayerHasCards
 
-`ifPlayerHasCards` is a [control flow command](#control-flow) that skips based on whether the player has certain items and/or a minimum number of them. The command takes three numerical parameters:
+`ifPlayerHasCards` is a [control flow command](../Scripts.md#control-flow) that skips based on whether the player has certain items and/or a minimum number of them. The command takes three numerical parameters:
 
 1. Count of cards (see below)
 2. The type of the card (see [CardId](../CardId.md))

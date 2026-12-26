@@ -14,7 +14,7 @@ The section is an array of light structures.
 |  4B  | float | Color component green                            |
 |  4B  | float | Color component blue                             |
 |  4B  | float | Color component alpha                            |
-|  4B  | uint  | Flags (see [light-flags](#light-flags))          |
+|  4B  | uint  | Flags (meaning unknown)          |
 |      |       | Type-specific data                               |
 
 ### Directional light
@@ -47,4 +47,3 @@ The cone angle of spot lights are hard-coded to 0.5 radians.
 |   2   | Ambient (not supported by the scene file) |
 |  128  | Point                                     |
 |  129  | Spot                                      |
-

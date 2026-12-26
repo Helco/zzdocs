@@ -27,6 +27,6 @@ The spell for a first fairy depends on its element class:
 
 ### Spells for secondary fairies
 
-A single active spell is chosen based on the fairies element class and a random level between 3-9 (inclusive), even though the level is fixed at 3. The method for chosing the spell is the same as [for defaultWizform](defaultWizform.md).
+A single active spell is chosen based on the fairies element class and a random level between 3-9 (inclusive), even though the level is fixed at 3. The method for chosing the spell is the same as for `defaultWizform`.
 
 > TODO: Is there some point in the original game where a fairy is given with a spell assigned it should not be able to cast?

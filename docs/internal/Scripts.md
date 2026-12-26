@@ -1,36 +1,37 @@
 # Script language
 
 ## General information
-Every script is stored in the [database](../resources/FBS/index.md). There are 6 different locations a script may be stored:
 
-| Module                               | Column | [Impl.](#implementations) | Description |
-|:------------------------------------:|:------:|:---:|-----------------------------------|
-| [fb0x01](../resources/FBS/fb0x05.md) | NPC Trigger | 3 | This script is executed when the NPC is activated, it often contains dialog control |
-| [fb0x01](../resources/FBS/fb0x05.md) | NPC Init | 1 | This script seems to be executed when the NPC is deployed, it mostly contains `setModel` instructions |
-| [fb0x01](../resources/FBS/fb0x05.md) | NPC Update | 1 | This script seems to be executed on a cyclic basis, but the details are not known yet |
-| [fb0x01](../resources/FBS/fb0x05.md) | NPC Victory | 3 | This script is executed if the player wins a fight against the NPC |
-| [fb0x01](../resources/FBS/fb0x05.md) | NPC Defeat | 3 | This script is executed if the player loses a fight against the NPC, mostly contains `killPlayer` instructions |
-| [fb0x04](../resources/FBS/fb0x04.md) | Item Use  | 2 | This script is executed when the item is used on some fairy. It does everything from healing to evolving |
+The database contains five [NPC event fields](../resources/FBS/fb0x05.md) and one [item use field](../resources/FBS/fb0x04.md). The executable also contains [default scripts](#default-scripts).
 
 ## General format
-ZanZarah scripts are written one command per line. The first character always denotes the command, after this there may be up to 3 arguments (decimal numbers or UIDs) seperated by a period.
-For every command character there exists a long form command that is more human-readable. These forms are extracted from the executable.
+
+Each line contains one command. A single character identifies the operation. Periods separate the arguments, typically decimal numbers or hexadecimal UIDs. The [command table](#commands) pairs these compact forms with readable names.
+
+~~~text
+!.6D341F95.0
+#
+~~~
+
+This example uses [say](script%20commands/say.md) with a [dialogue UID](../resources/FBS/fb0x06.md), then `waitForUser`. The dialogue text lives in a separate record.
+
+On Steam build 743506 the parser at `0x48EE7B` reads the first byte of the token before the first period. For example, `#&.1006` executes only the wait. Put `&.1006` on a separate line for the [camera change](script%20commands/setCamera.md).
 
 ## Control flow
 
-> TODO
+A command can suspend the script until the game resumes it. Dispatch at `0x48F211` identifies the decoded command before execution. A trace at that point cannot prove that an action finished.
 
-Some commands pause the current execution, so that it *can* be continued at a later point.
+On Steam build 743506, `endGame` clears the active NPC reference through `0x463FFE`. Execution can continue. Following it with dialogue and a wait can access the cleared reference at `0x464DF9`. Make `endGame` the last instruction or follow it immediately with `exit` if other branches share the script.
 
 ## Implementations
-It seems like there are four different implementations and the base implementation which triggers errors for every command except the pure structural ones:
-</br>The implementations may use the following commands:
+
+The following lists group commands by interpreter context. The base implementation handles structural commands. The lists are not an exhaustive compatibility test.
 
 1. (NPC Init/Update) `setModel, setCamera, wizform, spell, changeWaypoint, lookAtPlayer, removeNpc, ifTriggerIsActive, moveSystem, movementSpeed,
    lockUserInput, playAnimation, startPrelude, setNpcType, deployNpcAtTrigger, ifCloseToWaypoint, ifNpcModifierHasValue,
    setNpcModifier, defaultWizform, idle, ifPlayerIsClose, setCollision, createDynamicItems, revive, lookAtTrigger`
 2. (Item Use) `modifyWizform, ifIsWizform`
-3. (NPC Trigger/Victory/Defeat) `ask, say, choice, waitForUser, setCamera, changeWaypoint, fight, changeDatabase, removeNpc, catchWizform, killPlayer, tradingCurrency,
+3. (NPC Trigger/Defeated/Victorious) `ask, say, choice, waitForUser, setCamera, changeWaypoint, fight, changeDatabase, removeNpc, catchWizform, killPlayer, tradingCurrency,
    tradingItem, tradingSpell, tradingWizform, givePlayerCards, setupGambling, ifPlayerHasCards, ifPlayerHasSpecials,
    ifTriggerIsActive, removePlayerCards, lockUserInput, modifyTrigger, playAnimation, npcWizFormEscapes, talk, chafferWizForms,
    deployNpcAtTrigger, delay, removeWizForms, ifNpcModifierHasValue, setNpcModifier, ifPlayerIsClose, ifNumberOfNpcsIs,

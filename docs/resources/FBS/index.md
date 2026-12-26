@@ -1,6 +1,6 @@
 # Basic information
 ----------------------
-FBS files are used to store various numeric and/or textual data about various aspects of the gameplay. They store information about the texts displayed in the game, fairy, spell, item and NPC information. They are the biggest source for [scripts](../../internal/Scripts). This format was developed by Funatics Entertainment for ZanZarah.
+FBS files are used to store various numeric and/or textual data about various aspects of the gameplay. They store information about the texts displayed in the game, fairy, spell, item and NPC information. They are the biggest source for [scripts](../../internal/Scripts.md). This format was developed by Funatics Entertainment for ZanZarah.
 
 ## Data format
 There are actually two types of FBS files: the one whose only file is called "_fb0x00.fbs" and all the other files. The first one is the database index file, it stores all column names and some number which doesn't seem to be used and is the same for all columns.

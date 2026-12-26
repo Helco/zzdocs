@@ -1,7 +1,7 @@
 # setCamera
 
 `setCamera` takes only a single numeric parameter, which determines where the camera should be located.
-As this command is only allowed for [scriptsystem implementation](../Scripts.md#Implementations) 1 and 3, therefore there is always a Npc to reference.
+As this command is only allowed for [scriptsystem implementation](../Scripts.md#implementations) 1 and 3, therefore there is always a Npc to reference.
 
 Its single-character version is `&`
 

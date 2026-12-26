@@ -82,7 +82,7 @@ Note that internally, there are more collider types, but these are the ones used
 |  42   | CollectionWizform  | used in London to place the unused fairies |
 |  43   | ElementalLock      |  |
 |  44   | ItemGenerator      |  |
-|  45   | Escape             |  |
+|  45   | Escape             | [Duel retreat](../../internal/script%20commands/fight.md#retreat) |
 |  46   | Jumper             | used to place air jump fields, effect number yet to be known |
 |  47   | RefreshMana        | used only internally |
 |  48   | StartSubgame       | used only internally |
